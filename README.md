@@ -51,18 +51,3 @@ npx playwright test --ui
 \`\`\`
 
 ---
-
-##  Assignment Requirements & Architectural Decisions
-
-To strictly adhere to the assignment constraints, the following architectural decisions were made:
-
-* **"Don't fetch product data dynamically based on the id":** When navigating from the Home page to the Product Detail page, the full typed `Product` object is passed securely via React Router's `state` prop (`<Link state={{ product }}>`). No dynamic fetching occurs on the detail page.
-* **"Don't use useSearchParams" & "Don't filter locally":** Category and price filtering is managed via local component state (`useState`) on the Home page. When a filter is applied, a new API call is made to the Platzi API, entirely replacing the local product array. We do not use URL parameters for filtering.
-* **"Manage cart state using React's Context API and MobX":**
-  The cart logic is encapsulated in a MobX class (`CartStore`) using `makeAutoObservable`. This class is then injected into the application tree using React's Context API to prevent prop-drilling.
-* **Got vs Axios:** The instructions mentioned using `got` for data fetching. Because `got` is a Node.js-only library and cannot run natively in a browser environment without a backend proxy, `axios` was utilized to securely fulfill the dynamic API fetching requirement in the frontend.
-
-##  Bonus Features Implemented
-* **Persistence:** Cart state seamlessly persists across page reloads using `sessionStorage`, synchronized automatically via the MobX store.
-* **Animations:** Clean, subtle transitions using `framer-motion` are applied to product cards (hover states, image carousels) and UI elements for a highly polished User Experience.
-* 
